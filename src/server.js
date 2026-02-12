@@ -15,8 +15,12 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 app.use(rateLimiter);
-
+//middleware
 app.use("/api/transactions", transactionsRoute);
+
+app.get("/api/health", (req, res) => {
+  res.status(200).json({ status: "OK" });
+});
 
 initDB().then(() => {
   app.listen(PORT, () => {
